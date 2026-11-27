@@ -52,6 +52,7 @@ SKILL_FOLDERS=(
     "skills/grilling"
     "skills/handoff"
     "skills/my-writing-style"
+    "skills/pr"
     "skills/inline-comments"
     "skills/get-kubeconfig-from-cmx-embedded-cluster"
     "skills/install-iax-in-cmx-embedded-cluster"
