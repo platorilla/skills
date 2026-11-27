@@ -53,6 +53,7 @@ SKILL_FOLDERS=(
     "skills/handoff"
     "skills/my-writing-style"
     "skills/pr"
+    "skills/jenkins-failure"
     "skills/inline-comments"
     "skills/get-kubeconfig-from-cmx-embedded-cluster"
     "skills/install-iax-in-cmx-embedded-cluster"
