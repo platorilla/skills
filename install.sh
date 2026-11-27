@@ -52,6 +52,7 @@ SKILL_FOLDERS=(
     "skills/grilling"
     "skills/handoff"
     "skills/my-writing-style"
+    "skills/get-kubeconfig-from-cmx-embedded-cluster"
 )
 
 HARNESSES=(
