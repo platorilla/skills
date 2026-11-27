@@ -54,6 +54,7 @@ SKILL_FOLDERS=(
     "skills/my-writing-style"
     "skills/inline-comments"
     "skills/get-kubeconfig-from-cmx-embedded-cluster"
+    "skills/install-iax-in-cmx-embedded-cluster"
 )
 
 HARNESSES=(
