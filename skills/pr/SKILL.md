@@ -81,7 +81,23 @@ Read each section that the matches point to. No match, or no such files, means t
    - Shape. Use the first row that fits:
      - One commit that does one thing: one to three sentences that say what changed and why. No headings.
      - A fix for a bug or a failed build: `## Problem`, `## Change`, `## Verify`.
-     - Anything larger: `## Summary` with one bullet for each logical change, each bullet starting with the file or component in backticks. Then `## Testing`: what ran, the result, and what was not tested.
+     - Anything larger: one or two sentences that say what changed and why. Then the examples (next bullet). Then, only if the reviewer needs a map, one line for each new file or component, in backticks. Then `## Testing`: what ran, the result, and what was not tested, as short bullets.
+   - **Show, do not describe.** Prose carries only the reason. Show the behaviour with examples:
+     - A change in behaviour: a table of example inputs and the result of each, with the real output or error text in code font. Shorten a long message with `...`.
+     - A changed command, config, or output: a short before and after block.
+     - A changed flow between components: a small Mermaid diagram.
+
+     Do not list in prose what the table already shows. Example:
+
+     ```markdown
+     The Demoter now checks `channels` before `ptk rollback-release --yes` runs. Before, a blank value demoted the release on every channel.
+
+     | `channels` | Result |
+     | --- | --- |
+     | blank | `channels is blank. ... List each channel.` |
+     | `nightly` | `channel(s) not found: nightly. Valid channels: ...` |
+     | `Unstable, unstable` | Demotes on `unstable`, once. |
+     ```
    - Add `## After merge` when a person must act after the merge (run Terraform, cherry-pick, update another PR).
    - A stacked PR starts with `Part <n> of <m> for <KEY>. Stacked on #<number>.`
    - Every path that the body names is in the diff or on the base branch. Local plans, handoff files, and uncommitted work stay out.
