@@ -33,3 +33,6 @@ A handoff file is a summary of an earlier session. The `handoff` skill writes it
    - The topic, from the first heading.
    - The "Written" date.
    - The first action, from "Start here".
+   - The run order, from `## Task graph`, with the model and the effort of each batch in wave 1. If the section has `None.`, give the model and the effort of task 1.
+   - If no batch in wave 1 uses the model of this session, one line: the recommended model, and that the user can change it with `/model` before the work starts. For a `fable` batch, also give the `opus` fallback and its effort.
+   - If the file has no `## Task graph` section, one line: "This file has no task graph. Run `/task-graph <path>` to add one."

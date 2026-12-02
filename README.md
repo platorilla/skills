@@ -32,3 +32,4 @@ Stored in `vendor-overrides/`.
 Stored in `skills/`.
 
 - `load-handoff`: loads the handoff file that `handoff` wrote for the current branch.
+- `task-graph`: adds dependencies, a model and effort for each task, batches, a run order, and a mermaid diagram to a task list. `handoff` uses it for its next tasks.

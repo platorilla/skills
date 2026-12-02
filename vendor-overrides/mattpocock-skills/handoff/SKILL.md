@@ -38,7 +38,11 @@ A handoff is a **cold start** document. Its reader is a fresh agent that has thi
 
 4. **Write the file** with the template below. Keep every heading, in this order. Write `None.` under a heading that has no content.
 
-5. **Cold start check.** Read the file as its reader. It passes when the file alone answers all four questions:
+5. **Task graph.** Load the `task-graph` skill with the Skill tool. Run it on the file.
+
+   Done when each next task has the `Depends on:`, `Model:` and `Effort:` lines, and `## Task graph` has a diagram and a run order, or `None.`
+
+6. **Cold start check.** Read the file as its reader. It passes when the file alone answers all four questions:
    - Where do I start? (path, branch, first action)
    - What is finished, and what proves it?
    - What is decided, and why?
@@ -46,7 +50,7 @@ A handoff is a **cold start** document. Its reader is a fresh agent that has thi
 
    Fix each question that fails, then check again.
 
-6. **Report** the file path and the first of the next tasks in two lines. Then end the turn. The next session does the next task.
+7. **Report** the file path and the first of the next tasks in two lines. Then end the turn. The next session does the next task.
 
 ## Template
 
@@ -73,7 +77,15 @@ Written <YYYY-MM-DD>. Goal of the next session: <one sentence>.
 ## Next tasks
 
 1. <task>. Files: `<path:line>`. Done when: <a check the reader can run>.
+   - Depends on: none.
+   - Model: `<model>`. Reason: <one line>.
+   - Effort: `<effort>`.
 <N>. Delete `<path of this file>`. Ask the user first. Done when: the file does not exist.
+   - Depends on: all other tasks.
+
+## Task graph
+
+<mermaid diagram and run order from the `task-graph` skill, or `None.`>
 
 ## Needs approval
 
@@ -98,7 +110,7 @@ Written <YYYY-MM-DD>. Goal of the next session: <one sentence>.
 - **Proof decides the section.** Proof is a commit SHA, a PR number, or a command together with the result that the session saw. A result with proof goes under "Done". A result without proof goes under "Not verified" with the command that checks it.
 - **Record the session.** "Not verified" holds claims from the session that a next task depends on. A new problem that you see while you write goes under "Next tasks" as one line that starts with `Found during handoff:`. Leave the review of the code to the next session.
 - **Point, do not copy.** Specs, plans, ADRs, issues, and commits stay where they are. Give the path or URL under "References". Copy a plan into "Next tasks" only when the user asks you to include it.
-- **Order the next tasks** in the sequence the reader must do them. Give each task a "Done when" check.
+- **Order the next tasks** so that each task comes after the tasks it depends on. Give each task a "Done when" check. The `task-graph` skill adds the dependencies, the model, and the effort.
 - **Delete task:** the last task is always the delete task in the template. Put the same action under "Needs approval".
 - **Suggested skills:** name each skill that a next task needs. The `load-handoff` skill loads them before the work starts.
 - **Style:** the style that the CLAUDE.md Defaults name for handoffs. Load that writing skill before you write.

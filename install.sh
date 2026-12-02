@@ -52,6 +52,7 @@ SKILL_FOLDERS=(
     "vendor-overrides/writing-skills/asd-ste100"
     "vendor-overrides/writing-skills/google-dev-docs"
     "skills/load-handoff"
+    "skills/task-graph"
     "skills/my-writing-style"
     "skills/pr"
     "skills/jenkins-failure"
