@@ -59,7 +59,7 @@ Each finding becomes one comment with an **anchor**: a file and a line inside th
 
    ```text
    🔴 Hard finding: the change breaks a spec requirement or a documented rule of this repo. Address each one before merge.
-   ⚠️ Judgement call: a reviewer's opinion. You can disagree. Reply with your reason.
+   ⚠️ Judgement call: my technical opinion. Feel free to challenge it; reply with your reasoning.
    ```
 
    After the legend, add each finding that has no line in the diff, with its marker.
