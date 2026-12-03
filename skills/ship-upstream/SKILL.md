@@ -12,6 +12,7 @@ Terms:
 - **Fork Checkout**: the current working tree. It is a clone of a GitHub fork. Its git identity (for example, a work identity from an `includeIf` rule in `~/.gitconfig`) must not appear on upstream commits.
 - **Upstream Checkout**: a separate clone of the fork's parent repo. Its git identity is the correct one for upstream.
 - **Local-only commits**: commits in the Fork Checkout that stay there. They never go upstream or to `origin`. Find them with `git log origin/<branch>..HEAD`.
+- **Fork-only commits**: commits on the fork's `origin/<branch>` that upstream does not have. They stay on the fork and never go upstream.
 
 The Fork Checkout holds uncommitted edits until Step 4.
 
@@ -49,6 +50,8 @@ Done when: `git status` in the Fork Checkout lists every change that must ship, 
    ```
 
    Copy each untracked file that the second command lists with `cp`. Record every transferred path for Step 4.
+
+   If `git apply` fails, or the changes touch a path that the Upstream Checkout does not have, stop and ask the user which changes go upstream. Transfer only those: `git diff --binary HEAD -- <path> ...`. The other changes stay in the Fork Checkout.
 4. Read the commit rules of the upstream repo (`AGENTS.md`, `CONTRIBUTING.md`) and follow them. Search the staged diff for content that must not be public: private names, secrets, and absolute home paths. If you find some, stop and ask the user.
 5. Commit in the Upstream Checkout. Put unrelated changes in separate commits.
 6. Push: `git push origin <branch>` in the Upstream Checkout.
@@ -57,9 +60,29 @@ Done when: `git status -sb` in the Upstream Checkout shows `<branch>...origin/<b
 
 ## Step 4: Sync the fork
 
-1. Run `gh repo sync <fork> --branch <branch>`. The local-only commits are not on `origin`, so this sync does not see them.
-2. If the sync fails because the fork has commits that upstream does not have, show them with `git log` and ask the user before you use `--force`. `--force` is a hard reset of the fork on GitHub.
-3. In the Fork Checkout, run `git fetch origin`. Run `git restore` on only the tracked paths that Step 3 transferred, and delete the untracked files that Step 3 copied. Their content is now upstream. If other changes remain, stop and ask the user.
-4. Run `git pull --rebase`. This replays the local-only commits on top of the synced `<branch>`. If a conflict occurs, stop and ask the user. Keep the local-only commits in the Fork Checkout only: push nothing from it.
+Run these in the Fork Checkout.
 
-Done when: `git status -sb` in the Fork Checkout shows a clean tree, ahead of `origin/<branch>` by exactly the number of local-only commits and not behind. `git log origin/<branch>..HEAD` lists only the local-only commits.
+1. Run `git fetch origin`. Run `git restore` on only the tracked paths that Step 3 transferred, and delete the untracked files that Step 3 copied. Their content is now upstream. Changes that remain did not go upstream: put them aside with `git stash push`.
+2. Find the fork-only commits. `<upstream-url>` is the output of `git -C <upstream-checkout> remote get-url origin`.
+
+   ```bash
+   git fetch <upstream-url> <branch>
+   git log --oneline FETCH_HEAD..origin/<branch>
+   ```
+
+3. Sync the fork on GitHub:
+   - No fork-only commits: run `gh repo sync <fork> --branch <branch>`, then `git fetch origin`.
+   - Fork-only commits: merge upstream into the fork, and keep the fork-only commits. A `gh repo sync --force` deletes them on GitHub.
+
+     ```bash
+     git switch --detach origin/<branch>
+     git merge --no-edit -m "Merge <upstream> <branch>" FETCH_HEAD
+     git push origin HEAD:<branch>
+     git switch <branch>
+     ```
+
+     If the merge has a conflict, stop and ask the user.
+4. Run `git pull --rebase`. This replays the local-only commits on top of the synced `<branch>`. If a conflict occurs, stop and ask the user. Keep the local-only commits in the Fork Checkout only: push nothing more from it.
+5. If step 1 put changes aside, run `git stash pop`.
+
+Done when: `git status -sb` in the Fork Checkout is ahead of `origin/<branch>` by exactly the number of local-only commits and not behind, and lists only the changes from step 1. `git log origin/<branch>..HEAD` lists only the local-only commits.
