@@ -57,7 +57,15 @@ The output is a list of numbered **findings**. A finding is a claim with a locat
 
    Done when you have opened the line of each finding that you keep.
 
-6. **Report** in the form below, then stop. Remove the worktree: `git worktree remove <scratch dir>/review-<number>`.
+6. **Report** in the form below.
+
+7. **Triage the judgement findings.** Skip this step when the report has no `judgement` finding. Show one `judgement` finding at a time, in number order: its number, `path:line`, claim, evidence, and the lines of code that it is about. Then wait for the user to say include or drop. When the user asks about the finding, answer, then ask again. `hard` findings stay in without triage.
+
+   Done when each `judgement` finding has an include or a drop from the user. Then show the **kept set**: each `hard` finding and each included `judgement` finding, by number.
+
+8. **Post.** When the target is a PR, give the kept set, with the `hard` or `judgement` mark of each finding, to the `inline-comments` skill. That skill shows the drafts and posts only after the user approves them. When the target is not a PR, stop after step 7.
+
+   When the review ends, remove the worktree: `git worktree remove <scratch dir>/review-<number>`.
 
 ## Rules of evidence
 
@@ -111,7 +119,6 @@ Some claims have no line, for example a file that the spec requires and the diff
 
 - **Fix** only when the user asks, and only the findings that the user names ("fix findings 1, 3, and 4"). Each number keeps its meaning.
 - **Explain a fix** when the user asks how to fix a finding. Until then, the report contains no fix.
-- **Post** the findings with the `inline-comments` skill. It takes the finding numbers.
 
 ## Smell baseline
 
