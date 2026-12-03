@@ -41,9 +41,9 @@ Each finding becomes one comment with an **anchor**: a file and a line inside th
    {
      "commit_id": "<headRefOid>",
      "event": "COMMENT",
-     "body": "",
+     "body": "<legend, then findings with no line>",
      "comments": [
-       { "path": "docs/example.md", "line": 44, "side": "RIGHT", "body": "<comment text>" }
+       { "path": "docs/example.md", "line": 44, "side": "RIGHT", "body": "🔴 <comment text>" }
      ]
    }
    ```
@@ -53,6 +53,16 @@ Each finding becomes one comment with an **anchor**: a file and a line inside th
    - One to three sentences. Add a fix suggestion only when the user asks for one.
    - Self-contained: the PR author reads this comment alone. Use names that exist in the PR. Finding numbers, session notes, and local file paths stay out.
    - Style: the style that the CLAUDE.md Defaults name for PR text. Load that writing skill before you write. Code identifiers go in backticks.
+   - Severity: when the finding has a mark from `code-review`, start the text with its marker. `hard` is 🔴. `judgement` is ⚠️.
+
+   Review body: when any finding has a marker, start the `body` with this legend. Keep only the lines for the markers that the review uses.
+
+   ```text
+   🔴 Hard finding: the change breaks a spec requirement or a documented rule of this repo. Address each one before merge.
+   ⚠️ Judgement call: a reviewer's opinion. You can disagree. Reply with your reason.
+   ```
+
+   After the legend, add each finding that has no line in the diff, with its marker.
 
 4. **Check the anchors** from inside the repo:
 
@@ -62,7 +72,7 @@ Each finding becomes one comment with an **anchor**: a file and a line inside th
 
    Each `ok` line ends with the text of the anchored line. Done when every comment prints `ok` and that text is the line the finding is about. For a comment that prints `NOT IN DIFF`, move the anchor to a line in the ranges the script prints, or move the finding to the review `body`. Then run the script again.
 
-5. **Show the drafts** to the user, one entry for each chosen finding: `Finding <n>`, `path:line`, then the text. Mark each anchor that differs from the line in the finding. List each held finding with its reason. Wait for approval. Apply the edits the user gives, and repeat step 4 if an anchor changed.
+5. **Show the drafts** to the user: the review `body`, then one entry for each chosen finding: `Finding <n>`, `path:line`, then the text. Mark each anchor that differs from the line in the finding. List each held finding with its reason. Wait for approval. Apply the edits the user gives, and repeat step 4 if an anchor changed.
 
    If you are a subagent, return the drafts and the path of `review.json` to the caller, and stop here. The caller shows the drafts and posts after approval.
 
