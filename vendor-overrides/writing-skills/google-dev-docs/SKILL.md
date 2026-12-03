@@ -1,6 +1,6 @@
 ---
 name: google-dev-docs
-description: Write developer-facing text in the Google developer documentation style. Use for PR descriptions, Jira issues and epics, review comments, READMEs, reference docs, tutorials, and error messages.
+description: Write developer-facing text in the Google developer documentation style. Use for review comments, READMEs, reference docs, tutorials, and error messages.
 ---
 
 # Google developer documentation style
@@ -12,7 +12,7 @@ The first sentence carries the result. A reader who stops after it knows what ch
 ## Who decides what
 
 - **Which style a text gets:** the CLAUDE.md Defaults, or the style that the user names in the request. This skill does not decide that.
-- **The shape of the text:** the skill that produces it. `pr` owns the PR body. `inline-comments` owns the review comment. When no skill gives a shape, use "Shapes" below.
+- **The shape of the text:** the skill that produces it. `writing-tech-descriptions` owns PRs, issues, epics, and support tickets. `inline-comments` owns the review comment. When no skill gives a shape, use "Shapes" below.
 - **The sentences and the words:** this skill, always.
 
 ## Sentences and words
@@ -50,8 +50,6 @@ Use these when no other skill gives the shape.
 
 | Text | Shape |
 | --- | --- |
-| Jira epic | One paragraph: the problem, the result when the epic is complete, and the boundary (what is out). Links to the design. No task list: the child issues are the task list. |
-| Jira issue | `Summary`: one or two sentences, what and why. `Acceptance criteria`: a list where each line is a check that a person can run or see. |
 | README or how-to | Title that states the goal. Prerequisites. Numbered steps, each with its command. A last step that shows the result. |
 | Reference | One entry for each item, all entries in the same order: what it is, type and default, one example. |
 | Error message | What went wrong, then what the user does to fix it. No apology, no blame. |
@@ -67,25 +65,6 @@ PR builds failed at `helm dependency build` because the PR stage did not authent
 
 Verified: PR build #212 passes the dependency stage.
 ```
-
-**Jira epic.** One paragraph. The reader decides whether to fund it and what is out.
-
-```markdown
-The sizing table and `config.yaml` hold the same values in two places, and they drift between releases. This epic gives the sizing data one source that each release compiles into both files. Changes to how the sizer uses the data are out of scope. Design: DSN-0001.
-```
-
-**Jira issue.** Each criterion is a check, not an activity.
-
-```markdown
-Summary: The release job fails when the sizing source and `config.yaml` differ, so drift cannot reach a release.
-
-Acceptance criteria:
-- The release job has a stage that compares the two files.
-- A difference fails the build and prints the keys that differ.
-- The stage passes on the current `main`.
-```
-
-Weak criterion: "Investigate the drift." It has no result that a person can check.
 
 **Error message.**
 
