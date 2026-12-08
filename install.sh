@@ -61,6 +61,15 @@ SKILL_FOLDERS=(
     "skills/install-iax-in-cmx-embedded-cluster"
     "skills/ship-upstream"
     "skills/writing-tech-descriptions"
+    "skills/cos-brief"
+    "skills/cos-capture"
+    "skills/cos-debrief"
+    "skills/cos-draft"
+    "skills/cos-interview"
+    "skills/cos-memo"
+    "skills/cos-prep"
+    "skills/cos-status"
+    "skills/cos-sync"
 )
 
 HARNESSES=(
