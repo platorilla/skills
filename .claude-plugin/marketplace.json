@@ -1,0 +1,29 @@
+{
+  "name": "gino-skills",
+  "owner": {
+    "name": "ginolatorilla"
+  },
+  "description": "Gino's agent skills, in groups that you switch on and off.",
+  "plugins": [
+    {
+      "name": "gino-skills",
+      "source": "./plugins/gino-skills",
+      "description": "The check skill: shows which gino-skills skills can run on this surface."
+    },
+    {
+      "name": "write",
+      "source": "./plugins/write",
+      "description": "Writing skills: STE, Google developer docs style, PR and ticket text, agent docs, and your own style. Runs on all surfaces."
+    },
+    {
+      "name": "think",
+      "source": "./plugins/think",
+      "description": "Thinking skills: grilling, specs, tickets, task graphs, research, prototypes, and domain models. Runs on all surfaces; skills that write files need a folder."
+    },
+    {
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "Development skills that need a repo: code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only."
+    }
+  ]
+}

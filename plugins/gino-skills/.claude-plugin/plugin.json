@@ -1,0 +1,8 @@
+{
+  "name": "gino-skills",
+  "description": "The check skill: shows which gino-skills skills can run on this surface.",
+  "author": {
+    "name": "ginolatorilla"
+  },
+  "repository": "https://github.com/ginolatorilla/skills"
+}

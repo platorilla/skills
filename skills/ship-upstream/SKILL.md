@@ -13,6 +13,8 @@ Terms:
 - **Upstream Checkout**: a separate clone of the fork's parent repo. Its git identity is the correct one for upstream.
 - **Local-only commits**: commits in the Fork Checkout that stay there. They never go upstream or to `origin`. Find them with `git log origin/<branch>..HEAD`.
 - **Fork-only commits**: commits on the fork's `origin/<branch>` that upstream does not have. They stay on the fork and never go upstream.
+- **Generated paths**: files that a build command writes from other files. The README or `AGENTS.md` of the repo names them and the build command. Example: `plugins/` and `.claude-plugin/marketplace.json`, written by `tools/build_plugins.py`.
+- **Fork-only paths**: files that the README names as for a fork only. Example: `plugins.local.json`. They never go upstream.
 
 The Fork Checkout holds uncommitted edits until Step 4.
 
@@ -51,6 +53,8 @@ Done when: `git status` in the Fork Checkout lists every change that must ship, 
 
    Copy each untracked file that the second command lists with `cp`. Record every transferred path for Step 4.
 
+   Do not transfer generated paths or fork-only paths. Exclude them from both commands, for example `git diff --binary HEAD -- . ':!plugins'`. After the transfer, run the build command in the Upstream Checkout. Its output goes into the same commit as the sources.
+
    If `git apply` fails, or the changes touch a path that the Upstream Checkout does not have, stop and ask the user which changes go upstream. Transfer only those: `git diff --binary HEAD -- <path> ...`. The other changes stay in the Fork Checkout.
 4. Read the commit rules of the upstream repo (`AGENTS.md`, `CONTRIBUTING.md`) and follow them. Search the staged diff for content that must not be public: private names, secrets, and absolute home paths. If you find some, stop and ask the user.
 5. Commit in the Upstream Checkout. Put unrelated changes in separate commits.
@@ -62,7 +66,7 @@ Done when: `git status -sb` in the Upstream Checkout shows `<branch>...origin/<b
 
 Run these in the Fork Checkout.
 
-1. Run `git fetch origin`. Run `git restore` on only the tracked paths that Step 3 transferred, and delete the untracked files that Step 3 copied. Their content is now upstream. Changes that remain did not go upstream: put them aside with `git stash push`.
+1. Run `git fetch origin`. Run `git restore` on only the tracked paths that Step 3 transferred, and delete the untracked files that Step 3 copied. Their content is now upstream. Restore or delete the generated paths in the same way: step 6 builds them again. Changes that remain did not go upstream: put them aside with `git stash push --include-untracked`.
 2. Find the fork-only commits. `<upstream-url>` is the output of `git -C <upstream-checkout> remote get-url origin`.
 
    ```bash
@@ -81,8 +85,9 @@ Run these in the Fork Checkout.
      git switch <branch>
      ```
 
-     If the merge has a conflict, stop and ask the user.
+     If each conflicting path is a generated path, run the build command, `git add` the generated paths, and run `git commit --no-edit`. Else, if the merge has a conflict, stop and ask the user.
 4. Run `git pull --rebase`. This replays the local-only commits on top of the synced `<branch>`. If a conflict occurs, stop and ask the user. Keep the local-only commits in the Fork Checkout only: push nothing more from it.
 5. If step 1 put changes aside, run `git stash pop`.
+6. If the repo has a build command, run it. If the generated paths or the fork-only paths now differ from `origin/<branch>`, commit them as a fork-only commit with the identity of the Fork Checkout, and push to `origin`. Ask the user before the push.
 
-Done when: `git status -sb` in the Fork Checkout is ahead of `origin/<branch>` by exactly the number of local-only commits and not behind, and lists only the changes from step 1. `git log origin/<branch>..HEAD` lists only the local-only commits.
+Done when: `git status -sb` in the Fork Checkout is ahead of `origin/<branch>` by exactly the number of local-only commits and not behind, and lists only the changes from step 1 that are not in the step 6 commit. `git log origin/<branch>..HEAD` lists only the local-only commits.

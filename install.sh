@@ -63,10 +63,16 @@ SKILL_FOLDERS=(
     "skills/writing-tech-descriptions"
 )
 
+# Claude (Code, Cowork, chat) gets the skills from the gino-skills plugins.
+# See README.md. Symlinks in ~/.claude/skills would load each skill twice.
 HARNESSES=(
     # .agents
-    .claude
 )
+
+if [ ${#HARNESSES[@]} -eq 0 ]; then
+    echo "No harness is enabled. Uncomment one in HARNESSES."
+    exit 0
+fi
 
 for harness in "${HARNESSES[@]}"; do
     mkdir -p "$HOME/$harness/skills"

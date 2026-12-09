@@ -1,0 +1,8 @@
+{
+  "name": "dev",
+  "description": "Development skills that need a repo: code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only.",
+  "author": {
+    "name": "ginolatorilla"
+  },
+  "repository": "https://github.com/ginolatorilla/skills"
+}

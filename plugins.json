@@ -1,0 +1,150 @@
+{
+  "marketplace": {
+    "name": "gino-skills",
+    "owner": "ginolatorilla",
+    "repository": "https://github.com/ginolatorilla/skills",
+    "description": "Gino's agent skills, in groups that you switch on and off."
+  },
+  "checks": {
+    "repo": {
+      "pass": "`git rev-parse --show-toplevel` succeeds in the working directory.",
+      "fix": "Run the skill in Claude Code or a Code tab session, in the repo."
+    },
+    "gh": {
+      "pass": "`gh auth status` succeeds.",
+      "fix": "Install the GitHub CLI and run `gh auth login`."
+    },
+    "folder": {
+      "pass": "The session has a working folder that the user opened: Claude Code, a Code tab session, or a Cowork folder. A chat code sandbox does not count, because its files are lost when the chat ends.",
+      "fix": "Run the skill in Claude Code, or in Cowork with the project folder."
+    }
+  },
+  "plugins": {
+    "gino-skills": {
+      "description": "The check skill: shows which gino-skills skills can run on this surface.",
+      "skills": {}
+    },
+    "write": {
+      "description": "Writing skills: STE, Google developer docs style, PR and ticket text, agent docs, and your own style. Runs on all surfaces.",
+      "skills": {
+        "asd-ste100": [],
+        "google-dev-docs": [],
+        "writing-for-agents": [],
+        "writing-tech-descriptions": [
+          {
+            "check": "repo",
+            "when": "the type is a pull request"
+          },
+          {
+            "check": "gh",
+            "when": "the type is a pull request"
+          }
+        ],
+        "my-writing-style": []
+      }
+    },
+    "think": {
+      "description": "Thinking skills: grilling, specs, tickets, task graphs, research, prototypes, and domain models. Runs on all surfaces; skills that write files need a folder.",
+      "skills": {
+        "ask-matt": [],
+        "grilling": [],
+        "grill-me": [],
+        "grill-with-docs": [
+          "folder"
+        ],
+        "teach": [
+          "folder"
+        ],
+        "wait-what": [],
+        "to-questionnaire": [
+          "folder"
+        ],
+        "to-spec": [
+          "folder",
+          {
+            "check": "gh",
+            "when": "the issue tracker is GitHub"
+          }
+        ],
+        "to-tickets": [
+          "folder",
+          {
+            "check": "gh",
+            "when": "the issue tracker is GitHub"
+          }
+        ],
+        "task-graph": [],
+        "wayfinder": [
+          "folder",
+          {
+            "check": "gh",
+            "when": "the issue tracker is GitHub"
+          }
+        ],
+        "research": [
+          "folder"
+        ],
+        "prototype": [
+          "folder"
+        ],
+        "domain-modeling": [
+          "folder"
+        ],
+        "codebase-design": []
+      }
+    },
+    "dev": {
+      "description": "Development skills that need a repo: code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only.",
+      "skills": {
+        "code-review": [
+          "repo",
+          {
+            "check": "gh",
+            "when": "the target is a PR"
+          }
+        ],
+        "tdd": [
+          "folder"
+        ],
+        "implement": [
+          "repo"
+        ],
+        "diagnosing-bugs": [
+          "folder"
+        ],
+        "resolving-merge-conflicts": [
+          "repo"
+        ],
+        "improve-codebase-architecture": [
+          "repo"
+        ],
+        "setup-matt-pocock-skills": [
+          "repo"
+        ],
+        "triage": [
+          "folder",
+          {
+            "check": "gh",
+            "when": "the issue tracker is GitHub"
+          }
+        ],
+        "handoff": [
+          "folder",
+          {
+            "skill": "think:task-graph"
+          }
+        ],
+        "load-handoff": [
+          "folder"
+        ],
+        "ship-upstream": [
+          "repo",
+          "gh"
+        ],
+        "wizard": [
+          "folder"
+        ]
+      }
+    }
+  }
+}
