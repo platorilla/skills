@@ -1,8 +1,8 @@
 {
   "name": "dev",
-  "description": "Development skills that need a repo: code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only.",
+  "description": "Development skills that need a repo: PRs, code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only.",
   "author": {
-    "name": "ginolatorilla"
+    "name": "platorilla"
   },
-  "repository": "https://github.com/ginolatorilla/skills"
+  "repository": "https://github.com/platorilla/skills"
 }

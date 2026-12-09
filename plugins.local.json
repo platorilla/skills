@@ -1,0 +1,54 @@
+{
+  "marketplace": {
+    "owner": "platorilla",
+    "repository": "https://github.com/platorilla/skills"
+  },
+  "checks": {
+    "kubectl": {
+      "pass": "`command -v kubectl` succeeds.",
+      "fix": "Run the skill in Claude Code on a machine with `kubectl`."
+    },
+    "replicated": {
+      "pass": "`command -v replicated` succeeds.",
+      "fix": "Run the skill in Claude Code on a machine with the Replicated CLI."
+    },
+    "mcp-jenkins": {
+      "pass": "A `mcp__mcp-jenkins__*` tool is in the session, loaded or deferred.",
+      "fix": "Run the skill in Claude Code with the `mcp-jenkins` MCP server."
+    }
+  },
+  "plugins": {
+    "dev": {
+      "skills": {
+        "pr": [
+          "repo",
+          "gh",
+          {
+            "skill": "write:writing-tech-descriptions"
+          }
+        ],
+        "inline-comments": [
+          "repo",
+          "gh"
+        ]
+      },
+      "description": "Development skills that need a repo: PRs, code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only."
+    },
+    "itrs-ops": {
+      "description": "ITRS operations: CMX embedded clusters, IAX installs, and Jenkins failures. Claude Code only.",
+      "skills": {
+        "get-kubeconfig-from-cmx-embedded-cluster": [
+          "replicated",
+          "kubectl"
+        ],
+        "install-iax-in-cmx-embedded-cluster": [
+          "replicated",
+          "kubectl"
+        ],
+        "jenkins-failure": [
+          "mcp-jenkins"
+        ]
+      }
+    }
+  }
+}

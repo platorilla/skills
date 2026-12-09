@@ -1,7 +1,7 @@
 {
   "name": "gino-skills",
   "owner": {
-    "name": "ginolatorilla"
+    "name": "platorilla"
   },
   "description": "Gino's agent skills, in groups that you switch on and off.",
   "plugins": [
@@ -23,7 +23,12 @@
     {
       "name": "dev",
       "source": "./plugins/dev",
-      "description": "Development skills that need a repo: code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only."
+      "description": "Development skills that need a repo: PRs, code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only."
+    },
+    {
+      "name": "itrs-ops",
+      "source": "./plugins/itrs-ops",
+      "description": "ITRS operations: CMX embedded clusters, IAX installs, and Jenkins failures. Claude Code only."
     }
   ]
 }

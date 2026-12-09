@@ -2,7 +2,7 @@
   "name": "gino-skills",
   "description": "The check skill: shows which gino-skills skills can run on this surface.",
   "author": {
-    "name": "ginolatorilla"
+    "name": "platorilla"
   },
-  "repository": "https://github.com/ginolatorilla/skills"
+  "repository": "https://github.com/platorilla/skills"
 }

@@ -44,6 +44,9 @@ The build script writes the two tables below from `plugins.json`. Edit `plugins.
 | `repo` | `git rev-parse --show-toplevel` succeeds in the working directory. | Run the skill in Claude Code or a Code tab session, in the repo. |
 | `gh` | `gh auth status` succeeds. | Install the GitHub CLI and run `gh auth login`. |
 | `folder` | The session has a working folder that the user opened: Claude Code, a Code tab session, or a Cowork folder. A chat code sandbox does not count, because its files are lost when the chat ends. | Run the skill in Claude Code, or in Cowork with the project folder. |
+| `kubectl` | `command -v kubectl` succeeds. | Run the skill in Claude Code on a machine with `kubectl`. |
+| `replicated` | `command -v replicated` succeeds. | Run the skill in Claude Code on a machine with the Replicated CLI. |
+| `mcp-jenkins` | A `mcp__mcp-jenkins__*` tool is in the session, loaded or deferred. | Run the skill in Claude Code with the `mcp-jenkins` MCP server. |
 
 ## Skills
 
@@ -81,3 +84,8 @@ The build script writes the two tables below from `plugins.json`. Edit `plugins.
 | `dev` | `load-handoff` | `folder` |
 | `dev` | `ship-upstream` | `repo`, `gh` |
 | `dev` | `wizard` | `folder` |
+| `dev` | `pr` | `repo`, `gh`, skill `write:writing-tech-descriptions` |
+| `dev` | `inline-comments` | `repo`, `gh` |
+| `itrs-ops` | `get-kubeconfig-from-cmx-embedded-cluster` | `replicated`, `kubectl` |
+| `itrs-ops` | `install-iax-in-cmx-embedded-cluster` | `replicated`, `kubectl` |
+| `itrs-ops` | `jenkins-failure` | `mcp-jenkins` |

@@ -72,7 +72,7 @@ The output is a list of numbered **findings**. A finding is a claim with a locat
 
    Done when each `judgement` finding has an include or a drop from the user. Then show the **kept set**: each `hard` finding and each included `judgement` finding, by number.
 
-8. **Post.** When the target is a PR, give the kept set, with the `hard` or `judgement` mark of each finding, to the `inline-comments` skill. That skill shows the drafts and posts only after the user approves them. When the target is not a PR, stop after step 7.
+8. **Post.** When the target is a PR, give the kept set, with the `hard` or `judgement` mark of each finding, to the `dev:inline-comments` skill. That skill shows the drafts and posts only after the user approves them. When the target is not a PR, stop after step 7.
 
    When the review ends, remove the worktree: `git worktree remove <scratch dir>/review-<number>`.
 

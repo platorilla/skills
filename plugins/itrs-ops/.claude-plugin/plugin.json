@@ -1,0 +1,8 @@
+{
+  "name": "itrs-ops",
+  "description": "ITRS operations: CMX embedded clusters, IAX installs, and Jenkins failures. Claude Code only.",
+  "author": {
+    "name": "platorilla"
+  },
+  "repository": "https://github.com/platorilla/skills"
+}
