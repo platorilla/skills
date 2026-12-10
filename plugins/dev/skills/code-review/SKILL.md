@@ -49,14 +49,18 @@ The output is a list of numbered **findings**. A finding is a claim with a locat
 
    If none exists, ask the user one time. If the user has no spec, skip the Spec axis and say so in the report.
 
-3. **Standards sources.** List each file that says how code is written here: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, and the files they point to. Note which rules a linter, a formatter, or CI enforces: the reviewers skip those. The smell baseline at the end of this file applies in every repo.
+3. **Standards sources.** List each file that says how code is written here: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, and the files they point to. Note which rules a linter, a formatter, or CI enforces: the reviewers skip those.
+
+   Then map each changed file to its smell packs with the table in "Smell packs" at the end of this file. When a standards file points to a repo smell file, apply that file to the map and to the packs. Read the text of each pack that the map uses.
+
+   Done when each changed file has its list of packs. The list can be empty.
 
 4. **Start both reviewers in parallel.** Follow the model set for reviewer subagents. A reviewer sees only its brief, so each brief contains:
    - The directory to work in, the diff command, and the commit list.
-   - Its sources: the standards files and the smell baseline in full, or the spec text or path.
+   - Its sources: the standards files, the map of files to packs, and the full text of each pack in the map after the repo smell file changes it. For the Spec reviewer: the spec text or path.
    - The "Rules of evidence" below, in full.
    - Its task:
-     - **Standards:** report each place where the diff breaks a documented standard, with the file and the rule, as `hard`. Report each baseline smell, by name, as `judgement`. A documented standard of the repo overrides the baseline.
+     - **Standards:** report each place where the diff breaks a documented standard, with the file and the rule, as `hard`. Report each smell from the packs of a file, by name, as `judgement`. Report only the smells in those packs. A documented standard of the repo overrides a pack smell.
      - **Spec:** report three things, and quote the spec line for each:
        - a requirement that is missing or partial
        - a behaviour in the diff that the spec did not ask for
@@ -145,3 +149,29 @@ A fixed set of code smells from Fowler, _Refactoring_, chapter 3. Each one is a 
 - **Message Chains:** a long `a.b().c().d()` walk that the caller depends on.
 - **Middle Man:** a class or function that only delegates.
 - **Refused Bequest:** a subclass that ignores or overrides most of what it inherits.
+
+## Smell packs
+
+A pack is a closed list of smells for one kind of file. The smell baseline above is the `code` pack. A changed file gets the pack of each row that matches it, so a file can get more than one pack. Paths are relative to the repo root.
+
+| Pack | Matches | Text |
+| --- | --- | --- |
+| `code` | A source file that no other row matches, except YAML, JSON, and markdown. Also `src/**/*.groovy` when `vars/` exists at the repo root. | "Smell baseline" above |
+| `hcl-iac` | `*.tf`, `*.tofu`, `*.tfvars` | [`references/smells-hcl-iac.md`](references/smells-hcl-iac.md) |
+| `opentofu` | `*.tf` and `*.tofu`, when the diff has a `*.tofu` file or the repo smell file sets `tool: opentofu` | [`references/smells-opentofu.md`](references/smells-opentofu.md) |
+| `terragrunt` | `terragrunt.hcl`, `root.hcl`, `terragrunt.stack.hcl` | [`references/smells-terragrunt.md`](references/smells-terragrunt.md) |
+| `helm` | `Chart.yaml`, and `values*.yaml` and `templates/**` in a directory that has a `Chart.yaml` | [`references/smells-helm.md`](references/smells-helm.md) |
+| `k8s-manifest` | `templates/*.yaml` of a chart. `*.yaml` and `*.yml` under `k8s/`, `manifests/`, or `deploy/`. `kustomization.yaml` and the files it lists. A YAML file that has top-level `apiVersion:` and `kind:` keys. | [`references/smells-k8s-manifest.md`](references/smells-k8s-manifest.md) |
+| `jenkins` | `Jenkinsfile`, `Jenkinsfile.*`, `*.Jenkinsfile`. `vars/**/*.groovy` and `src/**/*.groovy` when `vars/` exists at the repo root. | [`references/smells-jenkins.md`](references/smells-jenkins.md) |
+| `prose` | `*.md` under `docs/`, `adr/`, `decisions/`, or `architecture/` at any depth, and `CONTEXT.md`. Never `README.md`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`, or `SKILL.md`. | [`references/smells-prose.md`](references/smells-prose.md) |
+
+A changed YAML file has top-level `apiVersion:` and `kind:` keys when `grep -q '^apiVersion:' <file>` and `grep -q '^kind:' <file>` both succeed.
+
+### Repo smell file
+
+A repo can change the packs with a smell file, for example `REVIEW-SMELLS.md`. A standards file, such as `AGENTS.md`, points to it. The file is markdown. Each heading below is optional. Apply them in this order:
+
+1. `## Packs`: one line for each change to the Matches column. `<pack>: <globs>` replaces the globs of that pack. `tool: opentofu` gives the `opentofu` pack to each `*.tf` file.
+2. `## Replace <pack>`: the smells under this heading replace all the smells of that pack.
+3. `## Disable`: one line for each smell to remove, as `<pack>: <smell name>`.
+4. `## Add <pack>`: smells to add to that pack, in the same `**Name:** definition` form as the packs. To add a new pack, also give its globs under `## Packs`.
