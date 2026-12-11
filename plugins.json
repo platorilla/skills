@@ -17,6 +17,10 @@
     "folder": {
       "pass": "The session has a working folder that the user opened: Claude Code, a Code tab session, or a Cowork folder. A chat code sandbox does not count, because its files are lost when the chat ends.",
       "fix": "Run the skill in Claude Code, or in Cowork with the project folder."
+    },
+    "atlassian": {
+      "pass": "A Jira tool of the Atlassian MCP server, such as `getJiraIssue`, is in the session, loaded or deferred.",
+      "fix": "Connect the Atlassian connector, or add the Atlassian MCP server, then start a new session."
     }
   },
   "plugins": {
@@ -74,6 +78,10 @@
           }
         ],
         "task-graph": [],
+        "to-jira-epic": [
+          "folder",
+          "atlassian"
+        ],
         "wayfinder": [
           "folder",
           {

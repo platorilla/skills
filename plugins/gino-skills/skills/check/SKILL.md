@@ -44,6 +44,7 @@ The build script writes the two tables below from `plugins.json`. Edit `plugins.
 | `repo` | `git rev-parse --show-toplevel` succeeds in the working directory. | Run the skill in Claude Code or a Code tab session, in the repo. |
 | `gh` | `gh auth status` succeeds. | Install the GitHub CLI and run `gh auth login`. |
 | `folder` | The session has a working folder that the user opened: Claude Code, a Code tab session, or a Cowork folder. A chat code sandbox does not count, because its files are lost when the chat ends. | Run the skill in Claude Code, or in Cowork with the project folder. |
+| `atlassian` | A Jira tool of the Atlassian MCP server, such as `getJiraIssue`, is in the session, loaded or deferred. | Connect the Atlassian connector, or add the Atlassian MCP server, then start a new session. |
 | `kubectl` | `command -v kubectl` succeeds. | Run the skill in Claude Code on a machine with `kubectl`. |
 | `replicated` | `command -v replicated` succeeds. | Run the skill in Claude Code on a machine with the Replicated CLI. |
 | `mcp-jenkins` | A `mcp__mcp-jenkins__*` tool is in the session, loaded or deferred. | Run the skill in Claude Code with the `mcp-jenkins` MCP server. |
@@ -67,6 +68,7 @@ The build script writes the two tables below from `plugins.json`. Edit `plugins.
 | `think` | `to-spec` | `folder`, `gh` (only when the issue tracker is GitHub) |
 | `think` | `to-tickets` | `folder`, `gh` (only when the issue tracker is GitHub) |
 | `think` | `task-graph` | none |
+| `think` | `to-jira-epic` | `folder`, `atlassian` |
 | `think` | `wayfinder` | `folder`, `gh` (only when the issue tracker is GitHub) |
 | `think` | `research` | `folder` |
 | `think` | `prototype` | `folder` |

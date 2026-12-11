@@ -99,6 +99,7 @@ Stored in `skills/`.
 
 - `load-handoff`: loads the handoff file that `handoff` wrote for the current branch.
 - `task-graph`: adds dependencies, a model and effort for each task, batches, a run order, and a mermaid diagram to a task list. `handoff` uses it for its next tasks.
+- `to-jira-epic`: creates or reconciles the child issues of a Jira epic from a design doc, a handoff, or a plan, with batch labels, Blocks links, and rank.
 - `writing-tech-descriptions`: writes the title and body of a pull request, an issue (bug, task, epic), or a support ticket, including a reply to a customer.
 - `ship-upstream`: commits a fork Checkout's changes in a separate upstream Checkout with the upstream git identity, pushes them, and syncs the fork. User-invoked only.
 - `my-writing-style`: writes in my voice from a profile, and trains the profile.

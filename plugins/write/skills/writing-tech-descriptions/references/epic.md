@@ -6,6 +6,8 @@ The reader decides whether to fund the work and what is out of scope.
 
 One paragraph: the problem, the result when the epic is complete, and the boundary (what is out). Then links to the design. The child issues are the task list, so the epic has no task list.
 
+A batch index is not a task list, and it can go before the design links. It has one JQL link for each batch label of the children. The `think:to-jira-epic` skill writes it.
+
 ## Example
 
 ```markdown
