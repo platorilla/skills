@@ -1,0 +1,24 @@
+#!/bin/bash
+# Fake kubectl. The state of the cluster is in the files of $T/k8s.
+echo "kubectl $*" >>"$T/kubectl.log"
+case "$*" in
+  "get nodes --no-headers") echo "n1 Ready"; echo "n2 Ready"; echo "n3 Ready" ;;
+  "get nodes -o name") echo node/n1 ;;
+  "get nodes -o jsonpath"*) printf '10.0.0.1 10.0.0.2 ' ;;
+  "get pods -A --no-headers") cat "$T/k8s/pods.txt" ;;
+  "get pods -n kotsadm -l app=kotsadm -o name") echo pod/kotsadm-1 ;;
+  "get --raw"*) echo '{"kubeletconfig":{"shutdownGracePeriod":"5m30s","maxPods":110}}' ;;
+  "get secret -A -l owner=helm"*) cat "$T/k8s/helm.txt" ;;
+  "get pvc -A -o json") cat "$T/k8s/pvc.json" ;;
+  "get pv -o json") cat "$T/k8s/pv.json" ;;
+  "get ns -o json") cat "$T/k8s/ns.json" ;;
+  "get nodes -o json") cat "$T/k8s/nodes.json" ;;
+  "get pods -A -o json") cat "$T/k8s/pods.json" ;;
+  "-n kube-system get cm -o json") echo '{"items":[{"metadata":{"name":"worker-config-default"},"data":{}}]}' ;;
+  "get clusterrolebinding replicated-rolebinding -o yaml") echo "kind: ClusterRoleBinding" ;;
+  "delete clusterrolebinding replicated-rolebinding") rm -f "$T/old-binding" ;;
+  *"kots get apps"*) echo '[{"state":"ready"}]' ;;
+  *"kots set config"*) echo done ;;
+  "exec -i"*) cat >"$T/v2-config" ;;
+esac
+exit 0

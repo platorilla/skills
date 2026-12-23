@@ -1,0 +1,5 @@
+#!/bin/bash
+case "$1" in
+  list) printf 'NAME NAMESPACE\niax kotsadm\n' ;;
+  get) cat "$T/k8s/values.json" ;;
+esac

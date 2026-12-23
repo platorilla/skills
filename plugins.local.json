@@ -15,6 +15,10 @@
     "mcp-jenkins": {
       "pass": "A `mcp__mcp-jenkins__*` tool is in the session, loaded or deferred.",
       "fix": "Run the skill in Claude Code with the `mcp-jenkins` MCP server."
+    },
+    "jq": {
+      "pass": "`command -v jq` succeeds.",
+      "fix": "Install `jq`, for example with `brew install jq`."
     }
   },
   "plugins": {
@@ -35,7 +39,7 @@
       "description": "Development skills that need a repo: PRs, code review, TDD, debugging, merge conflicts, and handoffs. Claude Code only."
     },
     "itrs-ops": {
-      "description": "ITRS operations: CMX embedded clusters, IAX installs, and Jenkins failures. Claude Code only.",
+      "description": "ITRS operations: CMX embedded clusters, IAX installs, Embedded Cluster v2 and v3 tests, and Jenkins failures. Claude Code only.",
       "skills": {
         "get-kubeconfig-from-cmx-embedded-cluster": [
           "replicated",
@@ -47,6 +51,25 @@
         ],
         "jenkins-failure": [
           "mcp-jenkins"
+        ],
+        "ec-test-hosts": [
+          {
+            "check": "replicated",
+            "when": "the run uses CMX VMs or downloads a bundle"
+          },
+          "jq"
+        ],
+        "ec-run-lifecycle": [
+          {
+            "skill": "itrs-ops:ec-test-hosts"
+          },
+          "jq"
+        ],
+        "ec-verify-cluster": [
+          {
+            "skill": "itrs-ops:ec-test-hosts"
+          },
+          "jq"
         ]
       }
     }

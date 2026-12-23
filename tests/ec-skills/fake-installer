@@ -1,0 +1,34 @@
+#!/bin/bash
+# Fake itrs-analytics. $T/plan has one word for each call of "upgrade".
+echo "$(basename "$(dirname "$(dirname "$PWD")")") $*" >>"$T/installer.log"
+commands() {
+  echo "Run these commands on each host:"
+  echo "  curl -f -k --pinnedpubkey sha256//abc= -H 'Authorization: Bearer SECRETTOKEN' https://10.0.0.1:30000/api/v1/bundle -o bundle-1.tar.gz"
+  echo "  tar xzf bundle-1.tar.gz"
+  echo "  sudo ./itrs-analytics node $1"
+  while [ "$(cat "$T/nodes" 2>/dev/null | wc -l)" -lt 2 ]; do sleep 0.2; done
+}
+case "$1 $2" in
+  "node join" | "node upgrade") echo "Copying new k0s binary"; echo x >>"$T/nodes"; exit 0 ;;
+  "join print-command") printf 'curl -k https://10.0.0.1:30000/binary -o itrs-analytics.tgz && \\\n  tar -xzf itrs-analytics.tgz && \\\n  sudo ./itrs-analytics join 10.0.0.1:30000 JOINTOKEN\n'; exit 0 ;;
+  "join "*) exit 0 ;;
+  "install "*) case $* in *--node*) commands join ;; esac; echo "Installation complete."; exit 0 ;;
+  "upgrade "*) ;;
+  *) exit 64 ;;
+esac
+step=$(head -1 "$T/plan"); sed -i 1d "$T/plan"
+[ ! -e "$T/convert" ] || { rm "$T/convert"; commands upgrade; }
+if [ -e "$T/failed" ] && [[ $* != *--force* ]]; then
+  echo "Error: the previous upgrade failed (phase: addons, error: upgrade seaweedfs: context deadline exceeded); re-run with --force to start a new upgrade"; exit 1
+fi
+case $step in
+  ok) rm -f "$T/failed"; echo "Upgrade complete."; exit 0 ;;
+  seaweedfs) touch "$T/failed"; echo "Error: failed to upgrade addons: upgrade seaweedfs: helm install:"; echo "context deadline exceeded"; exit 1 ;;
+  role) touch "$T/failed" "$T/old-binding"; echo 'Error: UPGRADE FAILED: ClusterRoleBinding.rbac.authorization.k8s.io "replicated-rolebinding" is invalid: roleRef: cannot change roleRef'; exit 1 ;;
+  push) touch "$T/failed"; echo "Error: load registry images: push x: HEAD x: unexpected status code 500 Internal Server Error"; exit 1 ;;
+  disk) touch "$T/failed"; echo "  ✗ Filesystem Write Latency"; exit 1 ;;
+  disk2) touch "$T/failed"; echo "  ✗ Filesystem Write Latency"; echo "  ✗ Memory"; exit 1 ;;
+  killed) echo "Upgrading"; kill -9 $$ ;;
+  die) echo "Copying"; kill -9 "$PPID"; kill -9 "$(cat "$W"/jobs/up-*.pid | tail -1)"; exit 1 ;;
+  *) touch "$T/failed"; echo "Error: something new"; exit 1 ;;
+esac

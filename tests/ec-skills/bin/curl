@@ -1,0 +1,7 @@
+#!/bin/bash
+# Fake curl: downloads give a package with the fake installer. Other calls follow the network policy.
+out='' auth=''
+while [ $# -gt 0 ]; do case $1 in -o) out=$2; shift ;; -H) auth=$2; shift ;; esac; url=$1; shift; done
+if [ "$out" = /dev/null ]; then [ ! -e "$T/net-airgap" ]; exit; fi
+case $url in *app.itrsgroup.com*) echo "$url" >>"$T/downloads"; grep -q 'Authorization: LICENSE-1' "${auth#@}" || exit 22 ;; esac
+d=$(mktemp -d); cp "$TESTS/fake-installer" "$d/itrs-analytics"; touch "$d/license.yaml"; tar -C "$d" -czf "$out" .; rm -rf "$d"

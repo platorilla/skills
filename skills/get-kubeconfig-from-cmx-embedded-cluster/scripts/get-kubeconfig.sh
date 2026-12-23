@@ -4,11 +4,14 @@
 set -euo pipefail
 
 vm="${1:?Usage: get-kubeconfig.sh <cmx-vm-name-or-id>}"
-remote_path=/var/lib/embedded-cluster/k0s/pki/admin.conf
+# v2 and converted clusters use the first path. Fresh v3 clusters use the second path.
+remote_paths="/var/lib/embedded-cluster/k0s/pki/admin.conf /var/lib/itrs-analytics/k0s/pki/admin.conf"
 
 # 1. Get a working SSH endpoint. Report the first error line and stop on failure.
-if ! endpoint=$(replicated vm ssh-endpoint "$vm" 2>&1); then
-  echo "ERROR: $(printf '%s\n' "$endpoint" | head -n 1)" >&2
+# Keep stderr apart: the CLI also prints its update notice there.
+dir=$(mktemp -d)
+if ! endpoint=$(replicated vm ssh-endpoint "$vm" 2>"$dir/endpoint.err"); then
+  echo "ERROR: $(head -n 1 "$dir/endpoint.err")" >&2
   exit 1
 fi
 
@@ -24,9 +27,13 @@ ssh_args=(-o StrictHostKeyChecking=accept-new -p "$ssh_port" "$target")
 
 port_in_use() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
 
-# 3. Save the kubeconfig to a temporary directory.
-dir=$(mktemp -d)
-ssh "${ssh_args[@]}" sudo -i cat "$remote_path" >"$dir/admin.conf"
+# 3. Save the kubeconfig to the temporary directory.
+ssh "${ssh_args[@]}" "for f in $remote_paths; do sudo test -f \$f && exec sudo cat \$f; done; exit 44" >"$dir/admin.conf" || {
+  rc=$?
+  if [ $rc = 44 ]; then echo "ERROR: the VM has no cluster kubeconfig in: $remote_paths" >&2
+  else echo "ERROR: SSH to the VM failed (exit $rc)" >&2; fi
+  exit 1
+}
 
 # 4. Choose the local port: 6443 if free, else a random free port.
 fwd_port=6443

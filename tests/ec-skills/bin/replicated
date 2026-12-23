@@ -1,0 +1,18 @@
+#!/bin/bash
+# Fake Replicated CLI. $T/vms.json is the list of VMs.
+echo "replicated $*" >>"$T/replicated.log"
+case "$1 $2" in
+  "vm ls") cat "$T/vms.json" ;;
+  "vm create")
+    while [ $# -gt 0 ]; do case $1 in --name) name=$2 ;; --count) n=$2 ;; esac; shift; done
+    for i in $(seq 1 "$n"); do
+      jq --arg id "new-$name-$i" --arg n "$name" '. + [{id: $id, name: $n, status: "running", direct_ssh_endpoint: "localhost", direct_ssh_port: 22, network_id: "net1"}]' "$T/vms.json" >"$T/v" && mv "$T/v" "$T/vms.json"
+    done ;;
+  "vm rm") shift 2; for id in "$@"; do jq --arg id "$id" 'map(select(.id != $id))' "$T/vms.json" >"$T/v" && mv "$T/v" "$T/vms.json"; done ;;
+  "network update") case $* in *airgap*) touch "$T/net-airgap" ;; *) rm -f "$T/net-airgap" ;; esac ;;
+  "customer inspect") echo "LICENSE_ID   LICENSE-1" ;;
+  "api get") case $3 in
+      /v3/apps) echo '{"apps":[{"id":"A","slug":"itrs-analytics","channels":[{"id":"C","channelSlug":"ecv3"}]}]}' ;;
+      *) echo '{"releases":[{"semver":"3.0.0","airgapBuildStatus":"built"},{"semver":"3.0.1","airgapBuildStatus":"failed","airgapBuildError":"x"}]}' ;;
+    esac ;;
+esac
