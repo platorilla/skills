@@ -25,7 +25,7 @@ All scripts are in `scripts/` (relative to this file). Run them with their full 
 | Input   | Values                                         | Default  |
 | ------- | ---------------------------------------------- | -------- |
 | VERSION | IAX version, or `latest`                       | Required |
-| CHANNEL | `stable`, `unstable`, `prv`, `wip`             | `stable` |
+| CHANNEL | `stable`, `unstable`, `prv`, `wip`, `ecv3`     | `stable` |
 | SIZE    | `micro`, `small`, `smallha`, `medium`, `large` | Required |
 | MODE    | `online`, `airgap`                             | `online` |
 
@@ -86,6 +86,7 @@ The scripts set the count. Do not set it yourself.
    ```
 
    For MODE `airgap`, add `--airgap-bundle itrs-analytics.airgap` to the install command.
+   For MODE `airgap` and CHANNEL `ecv3`, add `--airgap` instead.
 
    Tell the user: the admin console is at the hostname from step 4. It is available when the
    install command reports that the admin console is ready.
@@ -109,9 +110,11 @@ The scripts set the count. Do not set it yourself.
 
 ## Notes
 
+- The releases on `ecv3` use Embedded Cluster v3. For an installation without a console, or with more than one node on v3, use the `itrs-ops:ec-run-lifecycle` skill.
 - To run `kubectl` commands on the cluster, use the `itrs-ops:get-kubeconfig-from-cmx-embedded-cluster` skill first to get a kubeconfig.
 
 - VMs expire after 2 hours (`--ttl 2h`).
 - The license id comes from the customer `ITRS-Engineering-<Channel>`, with the channel in title case.
+  The customer of `wip` is `ITRS-Engineering-WIP`.
   Do not print the license id to the user.
 - VERSION is stored as the VM tag `iaxVersion`. It is also in the download URL, unless it is `latest`.

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Fake ssh: run the last argument on this machine. Each test host has its own work folder.
+a=("$@"); target=${a[$((${#a[@]} - 2))]}
+[ ! -e "$T/down-${target#*@}" ] || exit 255
+exec bash -c "${a[$((${#a[@]} - 1))]}"

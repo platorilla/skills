@@ -48,6 +48,7 @@ The build script writes the two tables below from `plugins.json`. Edit `plugins.
 | `kubectl` | `command -v kubectl` succeeds. | Run the skill in Claude Code on a machine with `kubectl`. |
 | `replicated` | `command -v replicated` succeeds. | Run the skill in Claude Code on a machine with the Replicated CLI. |
 | `mcp-jenkins` | A `mcp__mcp-jenkins__*` tool is in the session, loaded or deferred. | Run the skill in Claude Code with the `mcp-jenkins` MCP server. |
+| `jq` | `command -v jq` succeeds. | Install `jq`, for example with `brew install jq`. |
 
 ## Skills
 
@@ -91,3 +92,6 @@ The build script writes the two tables below from `plugins.json`. Edit `plugins.
 | `itrs-ops` | `get-kubeconfig-from-cmx-embedded-cluster` | `replicated`, `kubectl` |
 | `itrs-ops` | `install-iax-in-cmx-embedded-cluster` | `replicated`, `kubectl` |
 | `itrs-ops` | `jenkins-failure` | `mcp-jenkins` |
+| `itrs-ops` | `ec-test-hosts` | `replicated` (only when the run uses CMX VMs or downloads a bundle), `jq` |
+| `itrs-ops` | `ec-run-lifecycle` | skill `itrs-ops:ec-test-hosts`, `jq` |
+| `itrs-ops` | `ec-verify-cluster` | skill `itrs-ops:ec-test-hosts`, `jq` |

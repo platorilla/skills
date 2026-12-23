@@ -28,7 +28,7 @@
     {
       "name": "itrs-ops",
       "source": "./plugins/itrs-ops",
-      "description": "ITRS operations: CMX embedded clusters, IAX installs, and Jenkins failures. Claude Code only."
+      "description": "ITRS operations: CMX embedded clusters, IAX installs, Embedded Cluster v2 and v3 tests, and Jenkins failures. Claude Code only."
     }
   ]
 }
